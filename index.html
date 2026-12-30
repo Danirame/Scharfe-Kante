@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>Scharfe Kante Barbershop</title>
+<meta name="claude:search" content="Website eines frei erfundenen Barbershops als Experiment, auf Deutsch. Mit Preisliste, Team, Öffnungszeiten und einer Demo-Terminwahl, die nichts verschickt. Dunkelgrün, Creme und Messing mit Barberpole-Streifen.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600&display=swap">
+<style>
+/* Ladenschild oben, Preistafel, Team, Terminwahl */
+:root{--bg:#e9ece4;--fg:#15241d;--green:#1e4636;--on:#f3efe0;--brass:#b98a2f;--red:#b4332b;--blue:#27508c;--line:#15241d33}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a15;--fg:#e8e6da;--green:#1d3b2f;--line:#e8e6da33;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101a15;--fg:#e8e6da;--green:#1d3b2f;--line:#e8e6da33;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 'Work Sans',system-ui,sans-serif}
+.wrap{max-width:680px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(3rem,15vw,6rem);margin:.3em 0}
+h2{font-size:1.8rem;margin:2.5em 0 .6em}
+header{background:var(--green);color:var(--on);padding-block:1px 32px}
+.pole{height:18px;background:repeating-linear-gradient(135deg,var(--red) 0 16px,var(--on) 16px 32px,var(--blue) 32px 48px,var(--on) 48px 64px)}
+.note{border:2px dashed var(--brass);padding:10px 14px;margin-top:20px}
+ul{list-style:none;padding:0}
+li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}
+li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+form{display:grid;gap:12px}
+select,button{font:inherit;padding:12px;width:100%}
+button{background:var(--brass);color:#15241d;border:0;font-weight:600;cursor:pointer}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+footer{margin-block:48px 32px;font-size:.85rem}
+</style>
+<header><div class="wrap">
+<h1>Scharfe Kante</h1>
+<p>Barbershop in Fantasiehausen. Saubere Übergänge, heißes Tuch, ehrliche Gespräche.</p>
+<p class="note">Dieser Laden ist frei erfunden. Die Seite ist ein Experiment.</p>
+</div></header>
+<div class="pole" aria-hidden="true"></div>
+<main class="wrap">
+<h2>Preise</h2>
+<ul>
+<li><span>Haarschnitt</span><b>28 €</b></li>
+<li><span>Skin Fade</span><b>34 €</b></li>
+<li><span>Bart trimmen und konturieren</span><b>18 €</b></li>
+<li><span>Nassrasur mit heißem Tuch</span><b>26 €</b></li>
+<li><span>Komplettpaket Schnitt und Bart</span><b>44 €</b></li>
+</ul>
+<h2>Am Stuhl</h2>
+<ul>
+<li><span>Toni, Meister der Fades</span><b>seit 2014</b></li>
+<li><span>Mira, Schere und Klassiker</span><b>seit 2018</b></li>
+<li><span>Kaan, Bart und Rasur</span><b>seit 2021</b></li>
+</ul>
+<h2>Öffnungszeiten</h2>
+<ul>
+<li><span>Dienstag bis Freitag</span><b>10–19 Uhr</b></li>
+<li><span>Samstag</span><b>9–16 Uhr</b></li>
+<li><span>Sonntag und Montag</span><b>zu</b></li>
+</ul>
+<h2>Termin ausprobieren</h2>
+<form id="f">
+<label for="s">Leistung<select id="s"><option>Haarschnitt</option><option>Skin Fade</option><option>Bart</option><option>Nassrasur</option><option>Komplettpaket</option></select></label>
+<label for="t">Uhrzeit<select id="t"><option>10:00</option><option>12:30</option><option>15:00</option><option>17:30</option></select></label>
+<button>Termin testen</button>
+<p id="out" role="status"></p>
+</form>
+<footer>Scharfe Kante, Musterweg 1, Fantasiehausen. Alle Namen, Preise und Angaben sind erfunden.</footer>
+</main>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+document.getElementById('out').textContent='Demo: '+document.getElementById('s').value+' um '+document.getElementById('t').value+' Uhr. Es wurde nichts gebucht oder verschickt.'});
+</script>
